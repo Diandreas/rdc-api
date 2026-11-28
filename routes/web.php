@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\BiographyController;
 use App\Http\Controllers\Admin\StatisticsController;
 use App\Http\Controllers\Admin\StorageController;
 use App\Http\Controllers\Admin\AppSettingController;
+use App\Http\Controllers\Admin\PushNotificationController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\FileController;
 
@@ -92,5 +93,12 @@ Route::prefix('admin')->group(function () {
         // Paramètres de l'application (ticker, etc.)
         Route::get('app-settings', [AppSettingController::class, 'index'])->name('admin.app-settings.index');
         Route::put('app-settings', [AppSettingController::class, 'update'])->name('admin.app-settings.update');
+
+        // Notifications push
+        Route::get('push-notifications', [PushNotificationController::class, 'index'])->name('admin.push-notifications.index');
+        Route::get('push-notifications/create', [PushNotificationController::class, 'create'])->name('admin.push-notifications.create');
+        Route::post('push-notifications', [PushNotificationController::class, 'store'])->name('admin.push-notifications.store');
+        Route::post('push-notifications/{pushNotification}/send-now', [PushNotificationController::class, 'sendNow'])->name('admin.push-notifications.send-now');
+        Route::delete('push-notifications/{pushNotification}', [PushNotificationController::class, 'destroy'])->name('admin.push-notifications.destroy');
     });
 });
