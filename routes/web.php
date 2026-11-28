@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\SocialLinkController;
 use App\Http\Controllers\Admin\BiographyController;
 use App\Http\Controllers\Admin\StatisticsController;
 use App\Http\Controllers\Admin\StorageController;
+use App\Http\Controllers\Admin\AppSettingController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\FileController;
 
@@ -87,5 +88,9 @@ Route::prefix('admin')->group(function () {
         
         // Publications
         Route::resource('publications', \App\Http\Controllers\Admin\PublicationController::class)->except(['show', 'edit', 'update'])->names('admin.publications');
+
+        // Paramètres de l'application (ticker, etc.)
+        Route::get('app-settings', [AppSettingController::class, 'index'])->name('admin.app-settings.index');
+        Route::put('app-settings', [AppSettingController::class, 'update'])->name('admin.app-settings.update');
     });
 });

@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\PhotoController;
 use App\Http\Controllers\Api\VideoController;
 use App\Http\Controllers\Api\StatisticsController;
+use App\Http\Controllers\Api\HomeController;
 
 // Test simple
 Route::get('test', function () {
@@ -73,6 +74,12 @@ Route::prefix('v1')->group(function () {
         }
     });
     
+    // Page d'accueil (données complètes pour l'app mobile)
+    Route::get('home', [HomeController::class, 'index']);
+
+    // Configuration de l'application
+    Route::get('app/config', [HomeController::class, 'config']);
+
     // Test simple
     Route::get('app/welcome', function () {
         return response()->json([
