@@ -23,19 +23,19 @@ class StatisticsController extends Controller
     public function index(): JsonResponse
     {
         try {
-            $totalSpeeches = Speech::where('is_published', true)->count();
-            $totalNews = News::where('is_published', true)->count();
-            $totalVideos = Video::where('is_published', true)->count();
-            $totalPhotos = Photo::where('is_published', true)->count();
+            $totalSpeeches = Speech::count();
+            $totalNews = News::count();
+            $totalVideos = Video::count();
+            $totalPhotos = Photo::count();
             $totalQuotes = Quote::count();
             $totalPublications = Publication::count();
 
-            $featuredContent = Speech::where('is_featured', true)->where('is_published', true)->count()
-                             + News::where('is_featured', true)->where('is_published', true)->count()
-                             + Video::where('is_featured', true)->where('is_published', true)->count()
-                             + Photo::where('is_featured', true)->where('is_published', true)->count();
+            $featuredContent = Speech::where('is_featured', true)->count()
+                             + News::where('is_featured', true)->count()
+                             + Video::where('is_featured', true)->count()
+                             + Photo::where('is_featured', true)->count();
 
-            $lastUpdated = DB::table('news')->where('is_published', true)->latest('published_at')->value('published_at');
+            $lastUpdated = DB::table('news')->latest('published_at')->value('published_at');
 
             $stats = [
                 'total_speeches' => $totalSpeeches,
