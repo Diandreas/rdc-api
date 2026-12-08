@@ -12,6 +12,7 @@ use App\Models\SocialLink;
 use App\Models\ViewStatistic;
 use App\Models\AppSetting;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Storage;
 
 class HomeController extends Controller
 {
@@ -63,7 +64,7 @@ class HomeController extends Controller
             return response()->json([
                 'success' => true,
                 'data' => [
-                    'welcome_message' => 'Bienvenue sur l\'application officielle du Président Faustin Archange Touadéra',
+                    'welcome_message' => 'Bienvenue sur l\'application indépendante Actualité FAT',
                     'quote_of_day'     => $quoteOfDay,
                     'latest_news'      => $latestNews,
                     'featured_speeches' => $featuredSpeeches,
@@ -95,14 +96,17 @@ class HomeController extends Controller
     {
         $ticker = AppSetting::get('ticker', [
             'enabled'          => true,
-            'text'             => "Bienvenue sur l'application officielle du Président Faustin Archange Touadéra  •  République Centrafricaine",
+            'text'             => "Bienvenue sur l'application indépendante Actualité FAT  •  République Centrafricaine",
             'speed'            => 60,
             'background_color' => '#003f7f',
             'text_color'       => '#ffffff',
         ]);
 
+        $homeImagePath = AppSetting::get('home_image_path');
+
         return [
-            'app_name'             => 'Président FAT',
+            'home_image_url' => $homeImagePath ? Storage::disk('public')->url($homeImagePath) : null,
+            'app_name'             => 'Actualité FAT',
             'app_version'          => '1.0.0',
             'min_version'          => null,
             'force_update'         => false,

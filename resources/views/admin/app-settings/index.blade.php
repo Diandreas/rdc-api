@@ -11,9 +11,32 @@
         </div>
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Paramètres de l'application</h1>
-            <p class="text-sm text-gray-500 dark:text-gray-400">Configurez le bandeau défilant affiché dans l'application mobile</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Configurez l’image d’accueil et le bandeau défilant de l’application mobile</p>
         </div>
     </div>
+
+    <form action="{{ route('admin.app-settings.update') }}" method="POST" enctype="multipart/form-data"
+          class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6 space-y-4">
+        @csrf
+        @method('PUT')
+        <input type="hidden" name="section" value="home_image">
+        <h2 class="font-semibold text-gray-800 dark:text-white">Image d’accueil</h2>
+        <p class="text-sm text-gray-500">Cette photo apparaît en haut de l’accueil mobile après actualisation. JPG, PNG ou WebP, 5 Mo maximum. Une photo au format paysage est conseillée.</p>
+        @if ($homeImageUrl)
+            <img src="{{ $homeImageUrl }}" alt="Image d’accueil actuelle" class="w-full h-48 object-cover object-top rounded-lg">
+        @else
+            <p class="text-sm text-gray-500">La photo par défaut du président est utilisée.</p>
+        @endif
+        <label for="home_image" class="block text-sm font-medium dark:text-white">Choisir une nouvelle photo</label>
+        <input type="file" name="home_image" id="home_image" accept="image/jpeg,image/png,image/webp" class="block w-full dark:text-white">
+        @error('home_image') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+        <label class="flex items-center gap-2 text-sm dark:text-white">
+            <input type="checkbox" name="remove_home_image" value="1" {{ old('remove_home_image') ? 'checked' : '' }}>
+            Revenir à la photo par défaut (prioritaire sur le fichier choisi)
+        </label>
+        @error('remove_home_image') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Enregistrer l’image</button>
+    </form>
 
     <form action="{{ route('admin.app-settings.update') }}" method="POST">
         @csrf
