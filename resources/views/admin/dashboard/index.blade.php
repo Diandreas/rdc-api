@@ -3,21 +3,21 @@
 @section('title', __('admin.dashboard'))
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6 break-words">
     <!-- En-tête -->
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ __('admin.dashboard') }}</h1>
             <p class="text-gray-600 dark:text-gray-400">{{ __('admin.welcome') }}</p>
         </div>
-        <div class="text-right">
+        <div class="text-left sm:text-right shrink-0">
             <p class="text-sm text-gray-500 dark:text-gray-400">Dernière connexion</p>
             <p class="text-sm font-medium text-gray-900 dark:text-white">{{ Auth::user()->updated_at->format('d/m/Y H:i') }}</p>
         </div>
     </div>
 
     <!-- Statistiques -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-4 sm:gap-6">
         <div class="bg-white dark:bg-gray-800 overflow-hidden shadow rounded-lg">
             <div class="p-5">
                 <div class="flex items-center">
@@ -26,9 +26,9 @@
                             <i class="fas fa-microphone text-white"></i>
                         </div>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
+                    <div class="ml-3 min-w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{{ __('admin.speeches') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 break-words">{{ __('admin.speeches') }}</dt>
                             <dd class="text-lg font-medium text-gray-900 dark:text-white">{{ $stats['speeches'] }}</dd>
                         </dl>
                     </div>
@@ -51,9 +51,9 @@
                             <i class="fas fa-newspaper text-white"></i>
                         </div>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
+                    <div class="ml-3 min-w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{{ __('admin.news') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 break-words">{{ __('admin.news') }}</dt>
                             <dd class="text-lg font-medium text-gray-900 dark:text-white">{{ $stats['news'] }}</dd>
                         </dl>
                     </div>
@@ -76,9 +76,9 @@
                             <i class="fas fa-quote-right text-white"></i>
                         </div>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
+                    <div class="ml-3 min-w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{{ __('admin.quotes') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 break-words">{{ __('admin.quotes') }}</dt>
                             <dd class="text-lg font-medium text-gray-900 dark:text-white">{{ $stats['quotes'] }}</dd>
                         </dl>
                     </div>
@@ -101,9 +101,9 @@
                             <i class="fas fa-camera text-white"></i>
                         </div>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
+                    <div class="ml-3 min-w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{{ __('admin.photos') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 break-words">{{ __('admin.photos') }}</dt>
                             <dd class="text-lg font-medium text-gray-900 dark:text-white">{{ $stats['photos'] }}</dd>
                         </dl>
                     </div>
@@ -126,9 +126,9 @@
                             <i class="fas fa-video text-white"></i>
                         </div>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
+                    <div class="ml-3 min-w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{{ __('admin.videos') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 break-words">{{ __('admin.videos') }}</dt>
                             <dd class="text-lg font-medium text-gray-900 dark:text-white">{{ $stats['videos'] }}</dd>
                         </dl>
                     </div>
@@ -151,9 +151,9 @@
                             <i class="fas fa-tags text-white"></i>
                         </div>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
+                    <div class="ml-3 min-w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">{{ __('admin.categories') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 break-words">{{ __('admin.categories') }}</dt>
                             <dd class="text-lg font-medium text-gray-900 dark:text-white">{{ $stats['categories'] }}</dd>
                         </dl>
                     </div>
@@ -171,22 +171,22 @@
     </div>
 
     <!-- Contenu récent -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
         <!-- Discours récents -->
-        <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
-            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="min-w-0 bg-white dark:bg-gray-800 shadow rounded-lg">
+            <div class="px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('admin.recent_speeches') }}</h3>
             </div>
             <div class="divide-y divide-gray-200 dark:divide-gray-700">
                 @forelse($recentSpeeches as $speech)
-                    <div class="px-6 py-4">
-                        <div class="flex items-center justify-between">
+                    <div class="px-4 sm:px-6 py-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex-1 min-w-0">
-                                <p class="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                <p class="text-sm font-medium text-gray-900 dark:text-white break-words">
                                     {{ $speech->title }}
                                 </p>
-                                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 break-words">
                                     {{ $speech->location }}
                                 </p>
                                 <p class="text-xs text-gray-400 dark:text-gray-500">
@@ -196,7 +196,7 @@
                                     @endif
                                 </p>
                             </div>
-                            <div class="ml-4 flex-shrink-0">
+                            <div class="sm:ml-4 shrink-0">
                                 @if($speech->is_featured)
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
                                         {{ __('admin.featured') }}
@@ -206,13 +206,13 @@
                         </div>
                     </div>
                 @empty
-                    <div class="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
+                    <div class="px-4 sm:px-6 py-4 text-center text-gray-500 dark:text-gray-400">
                         <i class="fas fa-microphone text-2xl mb-2"></i>
                         <p>{{ __('admin.no_recent_speeches') }}</p>
                     </div>
                 @endforelse
             </div>
-            <div class="px-6 py-3 bg-gray-50 dark:bg-gray-700 text-right">
+            <div class="px-4 sm:px-6 py-3 bg-gray-50 dark:bg-gray-700 text-right">
                 <a href="{{ route('admin.speeches.index') }}" class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-500">
                     {{ __('admin.view_all_speeches') }}
                 </a>
@@ -220,19 +220,19 @@
         </div>
 
         <!-- Actualités récentes -->
-        <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
-            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <div class="min-w-0 bg-white dark:bg-gray-800 shadow rounded-lg">
+            <div class="px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('admin.recent_news') }}</h3>
             </div>
             <div class="divide-y divide-gray-200 dark:divide-gray-700">
                 @forelse($recentNews as $news)
-                    <div class="px-6 py-4">
-                        <div class="flex items-center justify-between">
+                    <div class="px-4 sm:px-6 py-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex-1 min-w-0">
-                                <p class="text-sm font-medium text-gray-900 dark:text-white truncate">
+                                <p class="text-sm font-medium text-gray-900 dark:text-white break-words">
                                     {{ $news->title }}
                                 </p>
-                                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">
+                                <p class="text-sm text-gray-500 dark:text-gray-400 break-words">
                                     {{ Str::limit($news->excerpt, 60) }}
                                 </p>
                                 <p class="text-xs text-gray-400 dark:text-gray-500">
@@ -242,7 +242,7 @@
                                     @endif
                                 </p>
                             </div>
-                            <div class="ml-4 flex-shrink-0">
+                            <div class="sm:ml-4 shrink-0">
                                 @if($news->is_featured)
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
                                         {{ __('admin.featured') }}
@@ -252,13 +252,13 @@
                         </div>
                     </div>
                 @empty
-                    <div class="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
+                    <div class="px-4 sm:px-6 py-4 text-center text-gray-500 dark:text-gray-400">
                         <i class="fas fa-newspaper text-2xl mb-2"></i>
                         <p>{{ __('admin.no_recent_news') }}</p>
                     </div>
                 @endforelse
             </div>
-            <div class="px-6 py-3 bg-gray-50 dark:bg-gray-700 text-right">
+            <div class="px-4 sm:px-6 py-3 bg-gray-50 dark:bg-gray-700 text-right">
                 <a href="{{ route('admin.news.index') }}" class="text-sm font-medium text-green-600 dark:text-green-400 hover:text-green-500">
                     {{ __('admin.view_all_news') }}
                 </a>
@@ -267,12 +267,12 @@
     </div>
 
     <!-- Actions rapides -->
-    <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
-        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+    <div class="min-w-0 bg-white dark:bg-gray-800 shadow rounded-lg">
+        <div class="px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <h3 class="text-lg font-medium text-gray-900 dark:text-white">{{ __('admin.quick_actions') }}</h3>
         </div>
-        <div class="p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div class="p-4 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-4">
                 <a href="{{ route('admin.speeches.create') }}" class="flex items-center p-4 bg-blue-50 dark:bg-blue-900 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-800 transition-colors">
                     <i class="fas fa-plus text-blue-600 dark:text-blue-400 mr-3"></i>
                     <span class="text-sm font-medium text-blue-900 dark:text-blue-100">{{ __('admin.new_speech') }}</span>
